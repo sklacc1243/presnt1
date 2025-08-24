@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Is Your Fish Carbon Footprinted?</title>
+
+  <!-- HTML5 QR Code -->
+  <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Locomotive Scroll CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/locomotive-scroll@4.1.4/dist/locomotive-scroll.min.css" />
+
+  <style>
+    body, html {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: #0f172a;
+      color: #e0e7ff;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      overflow: hidden;
+    }
+    main { overflow: hidden; }
+
+    /* Zoom in images */
+    .zoom-img {
+      transition: transform 0.6s ease;
+      transform-origin: center;
+    }
+    .zoom-img:hover { transform: scale(1.15); }
+
+    /* Section styling */
+    section {
+      min-height: 100vh;
+      padding: 4rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      text-align: center;
+    }
+
+    /* Fade in animation */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s ease;
+    }
+    .fade-in.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* QR Reader box style */
+    #reader {
+      max-width: 320px;
+      width: 90vw;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgb(100 116 139 / 0.6);
+      margin-top: 2rem;
+      border: 4px solid #6366f1;
+    }
+
+    #result {
+      margin-top: 1.5rem;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #a5b4fc;
+      min-height: 2rem;
+    }
+
+    #steps {
+      margin-top: 3rem;
+      max-width: 480px;
+      width: 90vw;
+    }
+
+    .step-item {
+      background: #1e293b;
+      border-radius: 12px;
+      padding: 1rem 1.5rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      box-shadow: 0 4px 8px rgb(99 102 241 / 0.4);
+      font-weight: 600;
+      font-size: 1.15rem;
+      color: #c7d2fe;
+    }
+
+    .step-item img {
+      width: 48px;
+      height: 48px;
+    }
+
+    #verdict {
+      margin-top: 3rem;
+      font-size: 1.75rem;
+      font-weight: 800;
+      padding: 1.5rem 2rem;
+      max-width: 480px;
+      border-radius: 16px;
+      box-shadow: 0 6px 20px rgb(99 102 241 / 0.7);
+    }
+
+    .verdict-good { background-color: #d1fae5; color: #065f46; }
+    .verdict-warning { background-color: #fef3c7; color: #78350f; }
+    .verdict-bad { background-color: #fee2e2; color: #991b1b; }
+  </style>
+</head>
+
+<body>
+  <main data-scroll-container>
+
+    <!-- Hero Section -->
+    <section data-scroll-section class="pt-20 pb-32">
+      <h1 class="text-5xl font-extrabold mb-6 text-indigo-400 drop-shadow-lg max-w-3xl mx-auto">
+        Is Your Fish Carbon Footprinted?
+      </h1>
+      <p class="text-xl text-indigo-200 max-w-xl mx-auto mb-12 px-4 leading-relaxed">
+        Discover how seafood choices impact our planet’s health. Scan the stamp on your fish packaging below to see the full story of its carbon footprint and sustainability.
+      </p>
+      <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Fishing Boat at Sea" class="zoom-img rounded-xl max-w-lg mx-auto shadow-lg" loading="lazy" data-scroll data-scroll-speed="1" />
+    </section>
+
+    <!-- Info Section 1 -->
+    <section data-scroll-section class="bg-indigo-900/80 rounded-xl mx-auto max-w-4xl shadow-lg mb-20 p-10">
+      <h2 class="text-3xl font-bold mb-6 text-indigo-300">Why Carbon Footprint in Seafood Matters</h2>
+      <p class="mb-6 text-indigo-200 text-lg max-w-3xl mx-auto leading-relaxed">
+        The way seafood is caught, processed, and transported greatly affects its carbon emissions. Overfishing, fuel use in boats, plastic packaging, and long-distance shipping all contribute to environmental harm.
+      </p>
+      <img src="https://images.unsplash.com/photo-1519638399535-1b036603ac77?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Fisherman casting net" class="zoom-img rounded-xl max-w-xl mx-auto shadow-md" loading="lazy" data-scroll data-scroll-speed="1.5" />
+    </section>
+
+    <!-- Info Section 2 -->
+    <section data-scroll-section class="mb-28 max-w-4xl mx-auto px-8">
+      <h2 class="text-3xl font-bold mb-6 text-indigo-300">How to Choose Sustainable Seafood</h2>
+      <p class="mb-6 text-indigo-200 text-lg max-w-3xl mx-auto leading-relaxed">
+        Look for eco-labels like MSC or ASC that ensure sustainable fishing practices. Avoid products with excessive plastic packaging and prefer locally caught fish to reduce transport emissions.
+      </p>
+      <img src="https://images.unsplash.com/photo-1500285351730-5acbda0b6d39?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Sustainable seafood market" class="zoom-img rounded-xl max-w-xl mx-auto shadow-md" loading="lazy" data-scroll data-scroll-speed="1.2" />
+    </section>
+
+    <!-- QR Scanner Section -->
+    <section data-scroll-section class="bg-indigo-800/90 rounded-xl mx-auto max-w-lg shadow-lg p-8 mb-20 text-center">
+      <h2 class="text-3xl font-bold mb-6 text-indigo-200">Scan Your Fish's QR Code</h2>
+      <div id="reader"></div>
+      <div id="result"></div>
+      <div id="steps"></div>
+      <div id="verdict"></div>
+    </section>
+
+  </main>
+
+  <!-- Locomotive Scroll JS -->
+  <script src="https://cdn.jsdelivr.net/npm/locomotive-scroll@4.1.4/dist/locomotive-scroll.min.js"></script>
+
+  <script>
+    // Initialize Locomotive Scroll
+    const scroll = new LocomotiveScroll({
+      el: document.querySelector('[data-scroll-container]'),
+      smooth: true,
+      multiplier: 1,
+      lerp: 0.1,
+      smartphone: { smooth: true },
+      tablet: { smooth: true },
+    });
+
+    // Fade in elements on scroll
+    scroll.on('call', (func, dir, obj) => {
+      if (func === 'fade-in') { obj.el.classList.add('active'); }
+    });
+
+    // Add fade-in trigger to each section text and images
+    document.querySelectorAll('section').forEach(section => {
+      section.querySelectorAll('h1, h2, p, img').forEach(el => {
+        el.setAttribute('data-scroll', '');
+        el.setAttribute('data-scroll-call', 'fade-in');
+      });
+    });
+
+    // QR Code scanner code
+    const stepData = [
+      { label: 'Fish Caught', img: 'https://cdn-icons-png.flaticon.com/512/616/616408.png' },
+      { label: 'Cleaned & Processed', img: 'https://cdn-icons-png.flaticon.com/512/2920/2920250.png' },
+      { label: 'Packaged', img: 'https://cdn-icons-png.flaticon.com/512/414/414974.png' },
+      { label: 'Transported', img: 'https://cdn-icons-png.flaticon.com/512/1077/1077042.png' },
+      { label: 'Quality Checked', img: 'https://cdn-icons-png.flaticon.com/512/833/833472.png' },
+    ];
+
+    function simulateProcess(data) {
+      const stepsContainer = document.getElementById('steps');
+      const verdict = document.getElementById('verdict');
+      stepsContainer.innerHTML = '';
+      verdict.innerHTML = '';
+      stepData.forEach(({label, img}, i) => {
+        setTimeout(() => {
+          const stepDiv = document.createElement('div');
+          stepDiv.className = "step-item fade-in active";
+          const imgEl = document.createElement('img');
+          imgEl.src = img;
+          imgEl.alt = label;
+          const labelEl = document.createElement('div');
+          labelEl.textContent = label;
+          stepDiv.appendChild(imgEl);
+          stepDiv.appendChild(labelEl);
+          stepsContainer.appendChild(stepDiv);
+          if(i === stepData.length - 1) {
+            setTimeout(() => { showVerdict(data); }, 900);
+          }
+        }, i * 900);
+      });
+    }
+
+    function showVerdict(data) {
+      const verdictDiv = document.getElementById('verdict');
+      const lower = data.toLowerCase();
+      if ((lower.includes("green") || lower.includes("bio")) && !lower.includes("plastic")) {
+        verdictDiv.textContent = '✅ This fish has a sustainable, low-carbon footprint.';
+        verdictDiv.className = "verdict-good";
+      } else if (lower.includes("plastic")) {
+        verdictDiv.textContent = ⚠️ Warning: This fish involved plastic usage during processing!';
+        verdictDiv.className = "verdict-warning";
+      } else {
+        verdictDiv.textContent = '❌ This fish has a high carbon footprint. Choose better next time!';
+        verdictDiv.className = "verdict-bad";
+      }
+    }
+
+    const html5QrCode = new Html5Qrcode("reader");
+    function startScanner() {
+      Html5Qrcode.getCameras().then(cameras => {
+        if (cameras && cameras.length) {
+          const cameraId = cameras[0].id;
+          html5QrCode.start(
+            cameraId,
+            { fps: 10, qrbox: 300 },
+            decodedText => {
+              document.getElementById('result').textContent = "✅ Scanned Code: " + decodedText;
+              html5QrCode.stop();
+              simulateProcess(decodedText);
+            },
+            errorMessage => {}
+          );
+        } else {
+          alert("No cameras found.");
+        }
+      }).catch(err => { alert("Camera access error: " + err); });
+    }
+    startScanner();
+  </script>
+</body>
+</html>
